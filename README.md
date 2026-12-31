@@ -6,8 +6,6 @@ This repository contains my QA testing work for the **CodeZero AI IDE (Code0)** 
 - **GitHub repo used for testing:** https://github.com/pallets/flask (branch `main`, commit `49943b5a`)
 - **My testing scope:** I tested Code0 itself (installation, setup, repo understanding, file investigation, usability, reliability, and error handling). I did not perform a separate QA assessment of Flask.
 
----
-
 ## What Is in This Repository
 
 | File / Folder | What It Contains |
@@ -15,8 +13,6 @@ This repository contains my QA testing work for the **CodeZero AI IDE (Code0)** 
 | `Code0_QA_Report_Simple.pdf` | The full written QA report (8 pages) with setup details, scenario coverage matrix, all 8 bug reports, usability improvements, feature requests, retesting log, 5+ usage reflection examples, and embedded screenshots. |
 | `Code0_QA_TestCases_and_BugReports.xlsx` | Excel workbook with 6 tabs: Summary, all 30 Test Cases, Coverage Matrix (with live formulas), Bug Reports, UX & Feature Requests, and Retesting & Regression. |
 | `evidence/` | All 6 original screenshots captured during testing. |
-
----
 
 ## Environment Used
 
@@ -32,8 +28,6 @@ This repository contains my QA testing work for the **CodeZero AI IDE (Code0)** 
 
 `pallets/flask` is a clean, well-known Python project with multiple connected modules and clear dependency info in `pyproject.toml`. It also has recent Flask `3.2.0.dev` changes (such as merging `RequestContext` into `AppContext`), which made it easy to check whether Code0 actually read the local files instead of guessing from older memory.
 
----
-
 ## Quick Results Summary
 
 - **Total test cases:** 30
@@ -44,8 +38,6 @@ This repository contains my QA testing work for the **CodeZero AI IDE (Code0)** 
 - **Usability improvements:** 3 (`UX-001` to `UX-003`)
 - **Feature requests:** 3 (`FR-001` to `FR-003`)
 
----
-
 ## What Worked Well
 
 - Installing the extension and signing in with email + OTP worked smoothly.
@@ -54,8 +46,6 @@ This repository contains my QA testing work for the **CodeZero AI IDE (Code0)** 
 - The **Stop** button stopped a stuck chat response immediately without freezing VS Code.
 - Code0 asked for permission before trying to run a shell command.
 - When I opened a fresh chat bound directly to `flask`, it gave an accurate repository overview (folders, `pyproject.toml:22` Python `>=3.11`, all 6 core dependencies, optional extras, and `flask = "flask.cli:main"`).
-
----
 
 ## Main Bugs Found (in Simple Terms)
 
@@ -74,7 +64,6 @@ This repository contains my QA testing work for the **CodeZero AI IDE (Code0)** 
 - **Accuracy & token cost:** Even on the passing `flask` overview run, Code0 wrote `json.py` (it is actually a `src/flask/json/` folder), left out `sansio/`, hit `exit 1` running Linux `ls` on Windows, and used `53s`, `76k tokens`, and `9 tools` (pushing my OpenRouter free account to `43/50` requests for the day).
 - **Feature requests:** Auto-detect Windows Git Bash paths, add an automatic loop/token circuit breaker, and add a repo switcher right in the Chat header plus Markdown chat export.
 
----
 
 ## Retesting Summary
 
@@ -86,7 +75,6 @@ This repository contains my QA testing work for the **CodeZero AI IDE (Code0)** 
 | `RT-004` | Opened a fresh Chat bound directly to `flask` and re-ran Prompt P1 | **Pass** - Returned accurate overview (with minor notes above) |
 | `RT-005` | Opened Git Tree, Graph, and Functions after Git fix & indexing | **Pass (with notes)** - Git Tree & Graph passed; Functions had `BUG-008` and `UX-003` |
 
----
 
 ## How to View the Screenshots
 
